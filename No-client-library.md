@@ -51,9 +51,9 @@ This guide also assumes that you are able to exchange your client ID, client sec
 
 ### Creating the SOAP client service
 
-Once you have your authentication information setup, we can create the !SoapClient that will allow us to interface with the DFP API.
+Once you have your authentication information setup, we can create the SoapClient that will allow us to interface with the DFP API.
 
-First we'll setup all the required credentials and constants. For this example we'll be interfacing specifically with the [https://developers.google.com/doubleclick-publishers/docs/reference/latest/OrderService](OrderService).
+First we'll setup all the required credentials and constants. For this example we'll be interfacing specifically with the [OrderService](https://developers.google.com/doubleclick-publishers/docs/reference/latest/OrderService).
 
     // Provide the following credentials for this example.
     $networkCode = 'INSERT_NETWORK_CODE_HERE';
@@ -72,7 +72,7 @@ Then we'll create the HTTP header for OAuth 2 authentication.
     $context = array('http' => array('header' => sprintf("Authorization: Bearer %s",
         $accessToken)));
 
-We create a !SoapClient that represents the !OrderService with that HTTP header and some basic options.
+We create a SoapClient that represents the OrderService with that HTTP header and some basic options.
 
     // Create a SoapClient to interface with the OrderService.
     $orderService = new SoapClient(ORDER_SERVER_WSDL, array('trace' => TRUE,
@@ -92,7 +92,7 @@ Then finally we'll set the required SOAP headers on the OrderService SoapClient.
 
 ### Making a method call
 
-Now that we have the !SoapClient setup, we can make a method call using it. We'll be calling [https://developers.google.com/doubleclick-publishers/docs/reference/latest/OrderService#getOrdersByStatement](getOrdersByStatement) in this example.
+Now that we have the SoapClient setup, we can make a method call using it. We'll be calling [getOrdersByStatement](https://developers.google.com/doubleclick-publishers/docs/reference/latest/OrderService#getOrdersByStatement) in this example.
 
 First we prepare the arguments this method takes, which is a filterStatement.
 
@@ -101,7 +101,7 @@ First we prepare the arguments this method takes, which is a filterStatement.
 
     $args = array('filterStatement' => $filterStatement);
 
-Then we can call the method as if it existed on the !SoapClient class because we created the !SoapClient in WSDL mode.
+Then we can call the method as if it existed on the SoapClient class because we created the SoapClient in WSDL mode.
 
     try {
       // Using SoapClient in WSDL mode.
@@ -113,7 +113,7 @@ Then we can call the method as if it existed on the !SoapClient class because we
 
 ### Handling the results
 
-The result of a method call will be a wrapper object with a single filed called "rval". This field will contain the actual results, as defined by the API. The results are !StdClass objects with the appropriate fields.
+The result of a method call will be a wrapper object with a single filed called "rval". This field will contain the actual results, as defined by the API. The results are StdClass objects with the appropriate fields.
 
     // Unwrap results.
     $page = $result->rval;
@@ -131,86 +131,85 @@ The result of a method call will be a wrapper object with a single filed called 
 
 ### The complete example
 
-<?php
-/**
- * This example shows how to interface with the DFP API without using the client
- * library. It retrieves ten orders and prints basic details about them.
- *
- * PHP version 5
- *
- * Copyright 2013, Google Inc. All Rights Reserved.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *     http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- *
- * @copyright  2013, Google Inc. All Rights Reserved.
- * @license    http://www.apache.org/licenses/LICENSE-2.0 Apache License,
- *             Version 2.0
- * @author     Vincent Tsao
- */
-error_reporting(E_STRICT | E_ALL);
+    <?php
+    /**
+     * This example shows how to interface with the DFP API without using the client
+     * library. It retrieves ten orders and prints basic details about them.
+     *
+     * PHP version 5
+     *
+     * Copyright 2013, Google Inc. All Rights Reserved.
+     *
+     * Licensed under the Apache License, Version 2.0 (the "License");
+     * you may not use this file except in compliance with the License.
+     * You may obtain a copy of the License at
+     *
+     *     http://www.apache.org/licenses/LICENSE-2.0
+     *
+     * Unless required by applicable law or agreed to in writing, software
+     * distributed under the License is distributed on an "AS IS" BASIS,
+     * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     * See the License for the specific language governing permissions and
+     * limitations under the License.
+     *
+     * @copyright  2013, Google Inc. All Rights Reserved.
+     * @license    http://www.apache.org/licenses/LICENSE-2.0 Apache License,
+     *             Version 2.0
+     * @author     Vincent Tsao
+     */
+    error_reporting(E_STRICT | E_ALL);
 
-// Provide the following credentials for this example.
-$networkCode = 'INSERT_NETWORK_CODE_HERE';
-$accessToken = 'INSERT_ACCESS_TOKEN_HERE';
+    // Provide the following credentials for this example.
+    $networkCode = 'INSERT_NETWORK_CODE_HERE';
+    $accessToken = 'INSERT_ACCESS_TOKEN_HERE';
 
-// Constants for this example.
-define('ORDER_SERVER_WSDL',
-    'https://www.google.com/apis/ads/publisher/v201308/OrderService?wsdl');
-define('V201308_NAMESPACE',
-    'https://www.google.com/apis/ads/publisher/v201308');
-define('APPLICATION_NAME', 'PHP no client library example');
+    // Constants for this example.
+    define('ORDER_SERVER_WSDL',
+        'https://www.google.com/apis/ads/publisher/v201308/OrderService?wsdl');
+    define('V201308_NAMESPACE',
+        'https://www.google.com/apis/ads/publisher/v201308');
+    define('APPLICATION_NAME', 'PHP no client library example');
 
-// Create the stream context containing HTTP header for OAuth 2 authentication.
-$context = array('http' => array('header' => sprintf("Authorization: Bearer %s",
-    $accessToken)));
+    // Create the stream context containing HTTP header for OAuth 2 authentication.
+    $context = array('http' => array('header' => sprintf("Authorization: Bearer %s",
+        $accessToken)));
 
-// Create a SoapClient to interface with the OrderService.
-$orderService = new SoapClient(ORDER_SERVER_WSDL, array('trace' => TRUE,
-    'encoding' => 'utf-8',
-    'connection_timeout' => 0,
-    'features' => SOAP_SINGLE_ELEMENT_ARRAYS,
-    'stream_context' => stream_context_create($context)));
+    // Create a SoapClient to interface with the OrderService.
+    $orderService = new SoapClient(ORDER_SERVER_WSDL, array('trace' => TRUE,
+        'encoding' => 'utf-8',
+        'connection_timeout' => 0,
+        'features' => SOAP_SINGLE_ELEMENT_ARRAYS,
+        'stream_context' => stream_context_create($context)));
 
-// Create and set SOAP headers.
-$headers = new SoapHeader(V201308_NAMESPACE, 'RequestHeader', array(
-    'networkCode' => $networkCode,
-    'applicationName' => APPLICATION_NAME));
-$orderService->__setSoapHeaders($headers);
+    // Create and set SOAP headers.
+    $headers = new SoapHeader(V201308_NAMESPACE, 'RequestHeader', array(
+        'networkCode' => $networkCode,
+        'applicationName' => APPLICATION_NAME));
+    $orderService->__setSoapHeaders($headers);
 
-// Create a statement to only select the latest ten orders in your network.
-$filterStatement = array('query' => 'ORDER BY Id DESC LIMIT 10');
+    // Create a statement to only select the latest ten orders in your network.
+    $filterStatement = array('query' => 'ORDER BY Id DESC LIMIT 10');
 
-$args = array('filterStatement' => $filterStatement);
+    $args = array('filterStatement' => $filterStatement);
 
-try {
-  // Using SoapClient in WSDL mode.
-  $result = $orderService->getOrdersByStatement($args);
-} catch (SoapFault $e) {
-  print_r($e);
-}
+    try {
+      // Using SoapClient in WSDL mode.
+      $result = $orderService->getOrdersByStatement($args);
+    } catch (SoapFault $e) {
+      print_r($e);
+    }
 
-// Unwrap results.
-$page = $result->rval;
+    // Unwrap results.
+    $page = $result->rval;
 
-if (!empty($page->results)) {
-  $i = $page->startIndex;
-  foreach ($page->results as $order) {
-    printf("%d) Order with ID '%d', name '%s', and advertiser ID '%d' "
-        . "was found.\n", $i++, $order->id, $order->name, $order->advertiserId);
-  }
-}
+    if (!empty($page->results)) {
+      $i = $page->startIndex;
+      foreach ($page->results as $order) {
+        printf("%d) Order with ID '%d', name '%s', and advertiser ID '%d' "
+            . "was found.\n", $i++, $order->id, $order->name, $order->advertiserId);
+      }
+    }
 
-printf("Number of results found: %d\n", $page->totalResultSetSize);
-}}}
+    printf("Number of results found: %d\n", $page->totalResultSetSize);
 
 If you have any questions or comments about this example, we invite you to discuss this on our [https://groups.google.com/forum/?fromgroups=#!forum/google-doubleclick-for-publishers-api DFP API forums]. However, as mentioned before, we do not officially support this route of not using the PHP client library so support on this will be limited to this guide.
