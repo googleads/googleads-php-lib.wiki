@@ -1,5 +1,3 @@
-#### Contents
-
 Welcome to the Google Ads APIs PHP client library Wiki.
 
 * [Using OAuth 2.0](https://github.com/googleads/googleads-php-lib/wiki/Using-OAuth-2.0)
