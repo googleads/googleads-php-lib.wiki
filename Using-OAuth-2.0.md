@@ -31,9 +31,10 @@ The required parameters are:
 
     ; If you do not have a client ID or secret, please create one of type
     ; "installed application" in the Google API console:
-    ; https://code.google.com/apis/console#access
+    ; https://cloud.google.com/console
     client_id = "INSERT_OAUTH2_CLIENT_ID_HERE"
     client_secret = "INSERT_OAUTH2_CLIENT_SECRET_HERE"
+
     ...
 
 There is a recommended parameter, the `refresh_token`, but we recommend running the [GetRefreshToken.php example](https://github.com/googleads/googleads-php-lib/blob/master/examples/AdWords/Auth/GetRefreshToken.phpp) to get the correct value. See the [OAuth 2.0](https://developers.google.com/accounts/docs/OAuth2InstalledApp) documentation for more details.
