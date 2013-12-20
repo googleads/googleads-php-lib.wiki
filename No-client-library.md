@@ -5,25 +5,25 @@ This is a basic guide on interfacing with the DFP API using PHP without the clie
 We highly recommend using our client library to interface with the DFP API if you're using PHP. However, we understand that sometimes this may not be possible depending on the PHP framework you're using. This guide provides a basic example on how to get started without the client library. However, we do not officially support this method of interfacing with the DFP API using PHP. 
 
 The example requires the following:
-  * [http://php.net/releases/5_2_11.php](PHP 5.2.11) or later.
-  * [http://us3.php.net/manual/en/book.soap.php](SoapClient).
-  * [http://php.net/manual/en/book.openssl.php](OpenSSL).
+  * [PHP 5.2.11](http://php.net/releases/5_2_11.php) or later.
+  * [SoapClient](http://us3.php.net/manual/en/book.soap.php).
+  * [OpenSSL](http://php.net/manual/en/book.openssl.php).
   * Your OAuth 2 access token for authenticating with DFP.
 
 If you don't have a way of obtaining an access token, you can use the OAuth 2 handler utility we provide in our client library here:
-  * [https://code.google.com/p/google-api-dfp-php/source/browse/src/Google/Api/Ads/Common/Util/SimpleOAuth2Handler.php](SimpleOAuth2Handler.php)
+  * [SimpleOAuth2Handler.php](https://code.google.com/p/google-api-dfp-php/source/browse/src/Google/Api/Ads/Common/Util/SimpleOAuth2Handler.php)
 
 The SimpleOAuth2Handler class will require you have cURL:
-  * [http://php.net/manual/en/book.curl.php](cURL)
+  * [cURL](http://php.net/manual/en/book.curl.php)
 
 
 ### Authentication
 
-Authentication in the DFP API is handled using [https://developers.google.com/doubleclick-publishers/docs/authentication#oauth](OAuth 2).
+Authentication in the DFP API is handled using [OAuth 2](https://developers.google.com/doubleclick-publishers/docs/authentication#oauth).
 
-This guide assumes that you already have a client ID, client secret, and refresh token ready for OAuth 2 authentication. If you need help on obtaining those, take a look at our [https://code.google.com/p/google-api-dfp-php/source/browse/examples/Dfp/Auth/GetRefreshToken.php](GetRefreshToken.php) example.
+This guide assumes that you already have a client ID, client secret, and refresh token ready for OAuth 2 authentication. If you need help on obtaining those, take a look at our [GetRefreshToken.php](https://code.google.com/p/google-api-dfp-php/source/browse/examples/Dfp/Auth/GetRefreshToken.php) example.
 
-This guide also assumes that you are able to exchange your client ID, client secret, and refresh token for an OAuth 2 access token. But if you do not have code in place for that, we have provided a basic example using our [https://code.google.com/p/google-api-dfp-php/source/browse/src/Google/Api/Ads/Common/Util/SimpleOAuth2Handler.php](SimpleOAuth2Handler.php) utility:
+This guide also assumes that you are able to exchange your client ID, client secret, and refresh token for an OAuth 2 access token. But if you do not have code in place for that, we have provided a basic example using our [SimpleOAuth2Handler.php](https://code.google.com/p/google-api-dfp-php/source/browse/src/Google/Api/Ads/Common/Util/SimpleOAuth2Handler.php) utility:
 
     // Provide your offline OAuth 2 credentials. For more information about where to
     // obtain these credentials, look at GetRefreshToken.php.
