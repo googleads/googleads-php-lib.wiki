@@ -37,7 +37,7 @@ The required parameters are:
 
     ...
 
-There is a recommended parameter, the `refresh_token`, but we recommend running the [GetRefreshToken.php example](https://github.com/googleads/googleads-php-lib/blob/master/examples/AdWords/Auth/GetRefreshToken.phpp) to get the correct value. See the [OAuth 2.0](https://developers.google.com/accounts/docs/OAuth2InstalledApp) documentation for more details.
+There is a recommended parameter, the `refresh_token`, but we recommend running the [GetRefreshToken.php example](https://github.com/googleads/googleads-php-lib/blob/master/examples/AdWords/Auth/GetRefreshToken.php) to get the correct value. See the [OAuth 2.0](https://developers.google.com/accounts/docs/OAuth2InstalledApp) documentation for more details.
 
 
 ### Running the OAuth 2.0 example
