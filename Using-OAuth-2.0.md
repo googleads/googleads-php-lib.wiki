@@ -6,20 +6,29 @@ You can read more about the general aspects of OAuth 2.0 and its benefits in one
 
 In order to use the OAuth 2.0 authorization with Google services, you need to create an application identifier and secret (also known as client ID and client secret). 
 
-Visit the [Google Cloud Console](https://cloud.google.com/console) and:
-1. Create a new project (or use an existing project).
-2. Click the project to open.
-3. On the left panel, click on “APIs & auth” to expand the menu, and then click on “Registered apps”.
-4. Click on “Register App”.
-5. Choose either Web Application or Native application depending on the style of your application
-  * If you wish to use our sample code [GetRefreshToken.php](https://github.com/googleads/googleads-php-lib/blob/master/examples/AdWords/Auth/GetRefreshToken.php) to generate a refresh token, then you have to choose Native application.
-  * If you choose Web Application, you will also need to write your own web application that can complete the OAuth 2.0 flow.
-6. Click “Register” to complete the steps; Client ID and client secret will be available underneath the “OAuth 2.0 Client ID” section (click to expand it if it’s not already expanded).
+Visit [Google Cloud Console](https://cloud.google.com/console) and:
 
-<img src="https://lh5.googleusercontent.com/-pIBySF-6Zkw/Up4dEDu3b5I/AAAAAAAAAfk/n1ydyPtn4lc/w870-h478-no/screen-for-wiki.png" />
+1. Click **CREATE PROJECT** to create a new project.
+1. Enter the Project Name (and optionally, choose your own Project ID), and 
+   click **Create**.
+1. The newly created project should automatically open. Click **APIs & auth** to 
+   expand the menu, and then click **Credentials**.
+1. Click **CREATE NEW CLIENT ID** to create a new client identifier and client 
+   secret.
+1. Choose either **Installed application** or **Web application** depending on 
+   the style of your application
+    * If you wish to use our sample code 
+      [generate_offline_credentials.pl](https://github.com/googleads/googleads-perl-lib/blob/master/examples/oauth/generate_offline_credentials.pl) 
+      to generate a refresh token, then you have to choose **Installed 
+      application**.
+    * If you choose **Web application**, you will also need to write your own 
+      web application that can complete the OAuth 2.0 flow.
+1. Click **CREATE CLIENT ID** to complete the registration.  Client ID and 
+   client secret will be created and displayed.
+
+<img src="https://developers.google.com/adwords/api/images/oauth2-client-id-secret.png" />
 
 The client ID and client secret values are the parameters you will need in the next step.
-
 
 ### Setting up the client library
 
