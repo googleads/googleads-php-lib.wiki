@@ -18,7 +18,7 @@ Visit [Google Cloud Console](https://cloud.google.com/console) and:
 1. Choose either **Installed application** or **Web application** depending on 
    the style of your application
     * If you wish to use our sample code 
-      [generate_offline_credentials.pl](https://github.com/googleads/googleads-perl-lib/blob/master/examples/oauth/generate_offline_credentials.pl) 
+      [GetRefreshToken.php](https://github.com/googleads/googleads-php-lib/blob/master/examples/AdWords/Auth/GetRefreshToken.php) 
       to generate a refresh token, then you have to choose **Installed 
       application**.
     * If you choose **Web application**, you will also need to write your own 
