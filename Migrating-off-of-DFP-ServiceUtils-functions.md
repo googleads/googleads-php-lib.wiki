@@ -1,4 +1,4 @@
-The [ServiceUtils](https://github.com/googleads/googleads-php-lib/blob/master/src/Google/Api/Ads/Dfp/Util/ServiceUtils.php) methods [GetAllObjects](https://github.com/googleads/googleads-php-lib/blob/master/src/Google/Api/Ads/Dfp/Util/ServiceUtils.php#L76) and [GetSomeObjects](https://github.com/googleads/googleads-php-lib/blob/master/src/Google/Api/Ads/Dfp/Util/ServiceUtils.php#L123) are deprecated and should not be used. Instead, you should handle paging of entities yourself when using any services' get*ByStatement methods.
+The [ServiceUtils](https://github.com/googleads/googleads-php-lib/blob/master/src/Google/Api/Ads/Dfp/Util/ServiceUtils.php) methods [GetAllObjects](https://github.com/googleads/googleads-php-lib/blob/master/src/Google/Api/Ads/Dfp/Util/ServiceUtils.php#L76) and [GetSomeObjects](https://github.com/googleads/googleads-php-lib/blob/master/src/Google/Api/Ads/Dfp/Util/ServiceUtils.php#L123) are deprecated and should not be used. Instead, you should handle paging of entities yourself when using any services' `get*ByStatement` methods.
 
 This page provides a basic migration guide from using those utility methods to implementing paging.
 
