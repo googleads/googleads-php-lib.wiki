@@ -4,6 +4,6 @@ The following is client library specific documentation.
 
 * [Using OAuth 2.0](https://github.com/googleads/googleads-php-lib/wiki/Using-OAuth-2.0)
 * [Common issues](https://github.com/googleads/googleads-php-lib/wiki/Common-issues)
-* [Migration off of DFP ServiceUtils functions](https://github.com/googleads/googleads-php-lib/wiki/)
+* [Migration off of DFP ServiceUtils functions](https://github.com/googleads/googleads-php-lib/wiki/Migration-off-of-DFP-ServiceUtils-functions)
 * [No client library](https://github.com/googleads/googleads-php-lib/wiki/No-client-library)
 * [Client library PHPDoc](http://googleads.github.io/googleads-php-lib/Dfp/)
