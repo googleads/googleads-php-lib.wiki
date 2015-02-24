@@ -7,4 +7,4 @@ The following is client library specific documentation.
 * [Migrating off of DFP ServiceUtils functions](https://github.com/googleads/googleads-php-lib/wiki/Migrating-off-of-DFP-ServiceUtils-functions)
 * [No client library](https://github.com/googleads/googleads-php-lib/wiki/No-client-library)
 * [Client library PHPDoc - DFP](http://googleads.github.io/googleads-php-lib/Dfp/)
-* [Client library PHPDoc - AdWords](http://googleads.github.io/googleads-php-lib/Dfp/)
+* [Client library PHPDoc - AdWords](http://googleads.github.io/googleads-php-lib/AdWords/)
