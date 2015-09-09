@@ -1,26 +1,5 @@
 This page lists common issues that developers run into.
 
-### PHP 5.2.x warning about ApiPropertiesUtils.php error parsing line in api.properties
-
-PHP 5.2.x users may see a warning message in the following 
-
-```
-Warning: Error parsing .../Google/Api/Ads/AdWords/Lib/api.properties on line 15
- in .../Google/Api/Ads/Common/Util/ApiPropertiesUtils.php on line 40
-```
-
-This error is non-fatal.  To workaround this, you can comment out the following lines in the api.properties file:
-
-```
-wsdl2php.proxy=...
-wsdl2php.enablePseudoNamespaces=...
-wsdl2php.conflictClassmap=...
-wsdl2php.classmap=...
-wsdl2php.skipClassNameCheckTypes=...
-```
-
-This also assumes that you are using the Ads PHP API library as-is, without the need to regenerate PHP objects from the Ads PHP API WSDLs.
-
 ### Encoding special characters
 
 The ads APIs require that all requests are UTF-8 encoded. Because UTF-8 is
@@ -63,20 +42,3 @@ need to do so in your php.ini file by setting the field as follows:
     date.timezone=America/Los_Angeles
 
 More information is available here: http://www.php.net/manual/en/timezones.php
-### PHP Suhosin patch
-
-With some PHP installations, it has been found that the Suhosin patch prevents
-correct usage of the ads API PHP client library. It is believed that the patch
-is catching memory leaks caused by an underlying library. Errors caught by the
-Suhosin patch may look like the following:
-
-    ALERT - canary mismatch on efree() - heap overflow detected
-    (attacker 'REMOTE_ADDR not set', file '...', line ...)
-
-At this time we recommend using versions of PHP that do not have the Suhosin
-patch applied. More information about the Suhosin patch can be found here:
-
-http://www.hardened-php.net/suhosin/index.html
-
-Note: this patch is applied by default to many standard distributions, including
-the current Ubuntu distribution - 5.2.4-2ubuntu5.7.
