@@ -1,10 +1,10 @@
-An authorization method is a schema the client application uses to gain access to account information. AdWords and DFP APIs support several authorization methods including ClientLogin, OAuth 1.0a and OAuth 2.0. If you are still using an email address and a password to access the API, you are using the ClientLogin method which is now [deprecated and is scheduled for sunset](https://developers.google.com/accounts/docs/AuthForInstalledApps).
+AdWords and DFP APIs support require authorization using [OAuth2](https://developers.google.com/identity/protocols/OAuth2).
 
-You can read more about the general aspects of OAuth 2.0 and its benefits in one of our previous [blog posts](http://googleadsdeveloper.blogspot.com/2012/08/oauth-in-ads-apis.html) we've made. You can also watch a YouTube video about OAuth 2.0 and Ads APIs [here](http://www.youtube.com/watch?v=KetKPhxY4Js).
+This guide will walk you through how to setup OAuth2 for API access using your own credentials using [installed application flow](https://developers.google.com/identity/protocols/OAuth2#installed). These steps only need to be done once, unless you revoke, delete, or need to change the allowed scopes for your OAuth2 credentials.
 
 ### Creating an application identifier
 
-In order to use the OAuth 2.0 authorization with Google services, you need to create an application identifier and secret (also known as client ID and client secret). 
+In order to use the OAuth2 authorization with Google services, you need to create an application identifier and secret (also known as client ID and client secret). 
 
 Visit [Google Cloud Console](https://cloud.google.com/console) and:
 
