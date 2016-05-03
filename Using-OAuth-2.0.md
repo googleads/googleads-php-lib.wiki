@@ -26,7 +26,7 @@ Visit [Google Cloud Console](https://cloud.google.com/console) and:
 1. Click **CREATE CLIENT ID** to complete the registration.  Client ID and 
    client secret will be created and displayed.
 
-  ![Client ID and secret](https://devsite.googleplex.com/ads/images/oauth2-client-id-secret.png)
+  ![Client ID and secret](https://developers.google.com/ads/images/oauth2-client-id-secret.png)
 
 The client ID and client secret values are the parameters you will need in the next step.
 
