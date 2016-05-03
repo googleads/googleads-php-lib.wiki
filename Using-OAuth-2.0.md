@@ -55,6 +55,6 @@ Each of our [client libraries](https://developers.google.com/adwords/api/docs/cl
 
 Provided the configuration file was set up correctly, you will get an authentication URL and a  prompt for the verification string when running this example from the command line. Copy and paste the auth URL into a browser to obtain the verification string. You will need to log in with your account credentials.
 
-<img src="https://lh3.googleusercontent.com/-JT98Oob54ro/UGBKTDeCjkI/AAAAAAAAAHM/oU7D0D1nJc0/s716/blog1.png" />
+  ![Consent screen allow](https://developers.google.com/ads/images/oauth2-consent-allow.png)
 
 Once you type (or copy) the verification string back to the example, you should see the query result. With this result, you should be able to update your [auth.ini](https://github.com/googleads/googleads-php-lib/blob/master/src/Google/Api/Ads/AdWords/auth.ini) with the correct `refresh_token`.
