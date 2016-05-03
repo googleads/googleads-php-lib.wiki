@@ -1,7 +1,0 @@
-Welcome to the Google Ads APIs PHP client library Wiki.
-
-The following is client library specific documentation.
-
-* [Using OAuth 2.0](https://github.com/googleads/googleads-php-lib/wiki/Using-OAuth-2.0)
-* [PHPDoc - DFP](http://googleads.github.io/googleads-php-lib/Dfp/)
-* [PHPDoc - AdWords](http://googleads.github.io/googleads-php-lib/AdWords/)
