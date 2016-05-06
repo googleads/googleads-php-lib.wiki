@@ -1,7 +1,7 @@
 > **For experimental branch ONLY**
 
-> This documentation only applies if you're using the The Google Ads APIs PHP Client Library (BETA)
-> from the experimental branch. If you're not, please see [this OAuth2 guide instead](https://github.com/googleads/googleads-php-lib/wiki/API-access-using-own-credentials-(installed-application-flow)).
+> This documentation only applies if you're using the Google Ads API PHP Client Library (BETA)
+> from the experimental branch. If you're not, please see the stable version's [README instead](https://github.com/googleads/googleads-php-lib/blob/master/README.md#getting-started).
 
 This guide will walk you through how to setup OAuth2 for API access using your own credentials using [installed application flow](https://developers.google.com/identity/protocols/OAuth2#installed). These steps only need to be done once, unless you revoke, delete, or need to change the allowed scopes for your OAuth2 credentials.
 
@@ -9,34 +9,30 @@ This guide will walk you through how to setup OAuth2 for API access using your o
 
 Follow the steps for the product you're using to generate a **client ID and secret**, then come back to this page.
 
-* [AdWords](https://developers.google.com/adwords/api/docs/guides/authentication)
-* [DFP](https://developers.google.com/doubleclick-publishers/docs/authentication)
+* [AdWords](https://developers.google.com/adwords/api/docs/guides/authentication#installed)
 
 ### Step 2 - Setting up the client library
 
-1. Under the **[OAUTH2]** section of your **adsapi_php.ini** file, insert your client ID and secret.
+1. In a terminal, navigate to the **GetRefreshToken.php** example.
 
-  ```
-  client_id = "INSERT_OAUTH2_CLIENT_ID_HERE"
-  client_secret = "INSERT_OAUTH2_CLIENT_SECRET_HERE"
-  ```
-
-1. In a terminal, navigate to the **GetRefreshToken.php** example for your product.
-
-  * [AdWords GetRefreshToken.php](https://github.com/googleads/googleads-php-lib/blob/experimental/examples/AdWords/Auth/GetRefreshToken.php)
-  * [DFP GetRefreshToken.php](https://github.com/googleads/googleads-php-lib/blob/experimental/examples/Dfp/Auth/GetRefreshToken.php)
+  * [GetRefreshToken.php](https://github.com/googleads/googleads-php-lib/blob/experimental/examples/Auth/GetRefreshToken.php)
 
 1. Run this example via the command line.
 
-  > **This is an interactive example, which will require you to provide input. It will not run properly in a web browser**. This example will read the client ID and secret from the adsapi_php.ini file we edited in the step above. If your adsapi_php.ini file is not in your home directory, you will need to edit the example to pass the path to your adsapi_php.ini when it builds a new [AdWordsSession](https://github.com/googleads/googleads-php-lib/blob/experimental/examples/AdWords/Auth/GetRefreshToken.php#L83) or [DfpSession](https://github.com/googleads/googleads-php-lib/blob/experimental/examples/Dfp/Auth/GetRefreshToken.php#L92).
+  > **This is an interactive example, which will require you to provide input. It will not run properly in a web browser**.
 
   ```
   $ php GetRefreshToken.php
-  Log in to your AdWords or DFP account and open the following URL:
-https://accounts.google.com/o/oauth2/auth?response_type=code&client_id=****&redirect_uri=****&scope=****&access_type=offline
+  Enter your OAuth2 client ID here: ****
+  Enter your OAuth2 client secret here: ****
+  Select the ads API you're using: [0] AdWords [1] DFP [2] Both
+  0
+  [OPTIONAL] enter any additional OAuth2 scopes as a space delimited string here (the AdWords scope is already included):
+  Log into the Google account you use for AdWords and visit the following URL:
+https://accounts.google.com/o/oauth2/v2/auth?response_type=code&access_type=offline&client_id=...
   ```
 
-1. The example will prompt you to visit a URL where you will need to allow the OAuth2 credentials to access your  AdWords or DFP account on your behalf. Navigate to the URL in a private browser session or an incognito window. Log in with the same Google account you use to access AdWords or DFP. Click **Allow** on the OAuth2 consent screen.
+1. The example will prompt you to visit a URL where you will need to allow the OAuth2 credentials to access your  Google account on your behalf. Navigate to the URL in a private browser session or an incognito window. Log in with the same Google account you use to access AdWords or DFP. Click **Allow** on the OAuth2 consent screen.
 
   ![Consent screen allow](https://developers.google.com/ads/images/oauth2-consent-allow.png)
 
@@ -48,10 +44,9 @@ https://accounts.google.com/o/oauth2/auth?response_type=code&client_id=****&redi
   After approving the token enter the authorization code here: ****
 
   Your refresh token is: ****
-  ```
 
-1. Copy and paste this token into your **adsapi_php.ini** file where it says:
-
-  ```
-  refresh_token = "INSERT_OAUTH2_REFRESH_TOKEN_HERE"
+  Copy the following lines to your 'adsapi_php.ini' file:
+  clientId = "****"
+  clientSecret = "****"
+  refreshToken = "****"
   ```
