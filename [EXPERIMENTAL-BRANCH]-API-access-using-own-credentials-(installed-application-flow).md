@@ -1,7 +1,7 @@
 > **For experimental branch ONLY**
 
 > This documentation only applies if you're using the The Google Ads APIs PHP Client Library (BETA)
-> from the experimental branch. If you're not, please see [this OAuth2 guide instead](https://github.com/googleads/googleads-php-lib/wiki/Using-OAuth-2.0).
+> from the experimental branch. If you're not, please see [this OAuth2 guide instead](https://github.com/googleads/googleads-php-lib/wiki/API-access-using-own-credentials-(installed-application-flow)).
 
 This guide will walk you through how to setup OAuth2 for API access using your own credentials using [installed application flow](https://developers.google.com/identity/protocols/OAuth2#installed). These steps only need to be done once, unless you revoke, delete, or need to change the allowed scopes for your OAuth2 credentials.
 
