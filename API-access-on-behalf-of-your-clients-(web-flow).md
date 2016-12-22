@@ -1,8 +1,3 @@
-> **For experimental branch ONLY**
-
-> This documentation only applies if you're using the Google Ads API PHP Client Library (BETA)
-> from the experimental branch. If you're not, please see the stable version's [README instead](https://github.com/googleads/googleads-php-lib/blob/master/README.md#getting-started).
-
 This guide will walk you through how to setup OAuth2 for API access on behalf of your clients using [web flow](https://developers.google.com/identity/protocols/OAuth2#webserver).
 
 ### Step 1 - Creating OAuth2 credentials
