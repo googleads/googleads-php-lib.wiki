@@ -22,12 +22,12 @@ This guide will walk you through how to setup OAuth2 for API access using your o
 
 1. In a terminal, navigate to the **GetRefreshToken.php** example for your product.
 
-  * [AdWords GetRefreshToken.php](https://github.com/googleads/googleads-php-lib/blob/master/examples/AdWords/Auth/GetRefreshToken.php)
-  * [DFP GetRefreshToken.php](https://github.com/googleads/googleads-php-lib/blob/master/examples/Dfp/Auth/GetRefreshToken.php)
+  * [AdWords GetRefreshToken.php](https://github.com/googleads/googleads-php-lib/blob/deprecated/examples/AdWords/Auth/GetRefreshToken.php)
+  * [DFP GetRefreshToken.php](https://github.com/googleads/googleads-php-lib/blob/deprecated/examples/Dfp/Auth/GetRefreshToken.php)
 
 1. Run this example via the command line.
 
-  > **This is an interactive example, which will require you to provide input. It will not run properly in a web browser**. This example will read the client ID and secret from the auth.ini file we edited in the step above. If your auth.ini file is not in the default location, you will need to edit the example to pass the path to your auth.ini when it constructs a new [AdWordsUser](https://github.com/googleads/googleads-php-lib/blob/master/examples/AdWords/Auth/GetRefreshToken.php#L83) or [DfpUser](https://github.com/googleads/googleads-php-lib/blob/master/examples/Dfp/Auth/GetRefreshToken.php#L92).
+  > **This is an interactive example, which will require you to provide input. It will not run properly in a web browser**. This example will read the client ID and secret from the auth.ini file we edited in the step above. If your auth.ini file is not in the default location, you will need to edit the example to pass the path to your auth.ini when it constructs a new [AdWordsUser](https://github.com/googleads/googleads-php-lib/blob/deprecated/examples/AdWords/Auth/GetRefreshToken.php#L83) or [DfpUser](https://github.com/googleads/googleads-php-lib/blob/deprecated/examples/Dfp/Auth/GetRefreshToken.php#L92).
 
   ```
   $ php GetRefreshToken.php
