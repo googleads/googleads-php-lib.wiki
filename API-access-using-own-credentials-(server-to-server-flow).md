@@ -11,9 +11,10 @@ Follow the steps for the product you're using to generate a **service account wi
 
 ### Step 2 - Setting up the client library
 
-Under the `[OAUTH2]` section of your `adsapi_php.ini` file, insert the path to your JSON key file and set the scope for the ads API you're accessing.
+Under the `[OAUTH2]` section of your `adsapi_php.ini` file, insert the path to your JSON key file and set the scope for the ads API you're accessing. Insert the email account of the user you want to impersonate as, if any.
 
 ```
-jsonKeyFilePath = "****"
-scopes = "****"
+jsonKeyFilePath = "INSERT_ABSOLUTE_PATH_TO_OAUTH2_JSON_KEY_FILE_HERE"
+scopes = "INSERT_SCOPES_HERE"
+impersonatedEmail = "INSERT_EMAIL_OF_ACCOUNT_TO_IMPERSONATE_HERE"
 ```
