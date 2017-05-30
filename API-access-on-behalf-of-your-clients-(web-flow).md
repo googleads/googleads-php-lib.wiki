@@ -73,8 +73,9 @@ The following is an example of web application code using a single PHP file that
   ```php
   use Google\AdsApi\AdWords\AdWordsServices;
   use Google\AdsApi\AdWords\AdWordsSessionBuilder;
+  use Google\AdsApi\AdWords\v201705\cm\CampaignService;
   use Google\AdsApi\Common\OAuth2TokenBuilder;
-
+  
   $session = (new AdWordsSessionBuilder())
       ->fromFile()
       ->withOAuth2Credential($oauth2)
@@ -82,8 +83,7 @@ The following is an example of web application code using a single PHP file that
 
   $adWordsServices = new AdWordsServices();
 
-  $campaignService =
-      $adWordsServices->get($session, 'CampaignService', 'v201603', 'cm');
+  $campaignService = $adWordsServices->get($session, CampaignService::class);
 
   // Make calls using $campaignService.
   ```
