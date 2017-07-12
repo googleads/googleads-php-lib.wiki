@@ -4,7 +4,7 @@ This guide will walk you through how to setup OAuth2 for API access using your o
 
 Follow the steps for the product you're using to generate a **service account with a JSON key file**, then come back to this page.
 
-> If you're an AdWords user, please note that this flow requires a [Google Apps Domain](https://apps.google.com).
+> If you're an AdWords user, please note that this flow requires a [G Suite account](https://apps.google.com).
 
 * [AdWords](https://developers.google.com/adwords/api/docs/guides/authentication#setting_up_service_account_access)
 * [DFP](https://developers.google.com/doubleclick-publishers/docs/authentication#service)
