@@ -22,7 +22,7 @@ This guide will walk you through how to setup OAuth2 for API access using your o
     0
     [OPTIONAL] enter any additional OAuth2 scopes as a space delimited string here (the AdWords scope is already included):
     Log into the Google account you use for AdWords and visit the following URL:
-https://accounts.google.com/o/oauth2/v2/auth?response_type=code&access_type=offline&client_id=...
+    https://accounts.google.com/o/oauth2/v2/auth?response_type=code&access_type=offline&client_id=...
     ```
 
 1.   The example will prompt you to visit a URL where you will need to allow the OAuth2 credentials to access your  Google account on your behalf. Navigate to the URL in a private browser session or an incognito window. Log in with the same Google account you use to access AdWords or DFP. Click **Allow** on the OAuth2 consent screen.
