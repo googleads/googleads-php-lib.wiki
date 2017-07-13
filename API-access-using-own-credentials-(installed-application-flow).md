@@ -12,7 +12,7 @@ This guide will walk you through how to setup OAuth2 for API access using your o
 
 1.   Run this example via the command line.
 
-    > **This is an interactive example, which will require you to provide input. It will not run properly in a web browser**.
+> **This is an interactive example, which will require you to provide input. It will not run properly in a web browser**.
 
     ```
     $ php GetRefreshToken.php
@@ -27,11 +27,11 @@ This guide will walk you through how to setup OAuth2 for API access using your o
 
 1.   The example will prompt you to visit a URL where you will need to allow the OAuth2 credentials to access your  Google account on your behalf. Navigate to the URL in a private browser session or an incognito window. Log in with the same Google account you use to access AdWords or DFP. Click **Allow** on the OAuth2 consent screen.
 
-    ![Consent screen allow](https://developers.google.com/ads/images/oauth2-consent-allow.png)
+![Consent screen allow](https://developers.google.com/ads/images/oauth2-consent-allow.png)
 
 1.   An authorization code will be shown to you. Copy and paste the verification code into the **command line** where you're running the `GetRefreshToken.php` example and press enter. The example should complete and display an offline refresh token.
 
-    ![Authorization code](https://developers.google.com/ads/images/oauth2-authorization-code.png)
+![Authorization code](https://developers.google.com/ads/images/oauth2-authorization-code.png)
 
     ```
     After approving the token enter the authorization code here: ****
