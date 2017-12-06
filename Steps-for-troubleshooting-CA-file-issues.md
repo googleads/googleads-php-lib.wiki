@@ -34,6 +34,7 @@ To remedy, try these steps:
 *   If you don't have any CA files in your system, download one from [curl's
     website](https://curl.haxx.se/docs/caextract.html) and put it in either the
     default path above (recommended) or your usual place for them.
+    *   For Windows, rename the downloaded file to `curl-ca-bundle.crt`.
 *   If you have a valid CA file, but it doesn't work or seems to not be read by the
     library, try one of these procedures:
     *   Explicitly set your PHP ini file's `openssl.cafile` or `curl.cainfo` to
@@ -43,3 +44,16 @@ To remedy, try these steps:
     *   Set [`disableSslVerify()`](https://github.com/googleads/googleads-php-lib/blob/4308d6b03f7ded643fe78b0f2ae0dfa416a62f3e/src/Google/AdsApi/Common/SoapSettingsBuilder.php#L95)
         to `true`. This should be avoided unless necessary since disabling SSL
         verification can compromise your account.
+        ```php
+        $oAuth2Credential = (new OAuth2TokenBuilder())
+            ->fromFile()
+            ->build();
+        $soapSettings = (new SoapSettingsBuilder())
+            ->disableSslVerify()
+            ->build();
+        $session = (new AdWordsSessionBuilder())
+            ->fromFile()
+            ->withSoapSettings($soapSettings)
+            ->withOAuth2Credential($oAuth2Credential)
+            ->build();
+        ```
