@@ -17,7 +17,7 @@ failed to load external entity
 
 To remedy, try these steps:
 
-*   Check if you have CA files in your system:
+1.  Check if you have CA files in your system:
     *   For Red Hat, CentOS and Fedora, the path to the CA file provided by the ca-certificates
         package is usually `/etc/pki/tls/certs/ca-bundle.crt`.
     *   For Ubuntu and Debian, the path to the CA file provided by the ca-certificates
@@ -31,15 +31,18 @@ To remedy, try these steps:
         *   For 32-bit Windows 7, all requests to `C:\windows\system32\` is redirected
             to `C:\Windows\SysWOW64`, so you probably need to check there instead.
             See [this post](https://superuser.com/a/284701) for detailed explanation.
-*   If you don't have any CA files in your system, download one from [curl's
+1.  If you don't have any CA files in your system, download one from [curl's
     website](https://curl.haxx.se/docs/caextract.html) and put it in either the
-    default path above (recommended) or your usual place for them.
+    default path above (recommended) or your usual place for them (such as `C:\xampp\apache\conf\ssl.crt\`).
     *   For Windows, rename the downloaded file to `curl-ca-bundle.crt`.
-*   If you have a valid CA file, but it doesn't work or seems to not be read by the
-    library, try one of these procedures:
-    *   Explicitly set your PHP ini file's `openssl.cafile` or `curl.cainfo` to
-        the path of your CA file.
-    *   Manually specify your SSL CA file location with SoapSettinsBuilder's
+1.  If you have a valid CA file, but it doesn't work or seems to not be read by the
+    library, try _**one** of these procedures_:
+    *   Explicitly set `openssl.cafile` or `curl.cainfo` in your `php.ini` to
+        the path of your CA file. For example,
+        ```ini
+        openssl.cafile="C:\xampp\apache\conf\ssl.crt\curl-ca-bundle.crt"
+        ```
+    *   Manually specify your SSL CA file location with SoapSettingsBuilder's
         [`withSslCaFile()`](https://github.com/googleads/googleads-php-lib/blob/4308d6b03f7ded643fe78b0f2ae0dfa416a62f3e/src/Google/AdsApi/Common/SoapSettingsBuilder.php#L113).
     *   Set [`disableSslVerify()`](https://github.com/googleads/googleads-php-lib/blob/4308d6b03f7ded643fe78b0f2ae0dfa416a62f3e/src/Google/AdsApi/Common/SoapSettingsBuilder.php#L95)
         to `true`. This should be avoided unless necessary since disabling SSL
