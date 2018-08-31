@@ -1,5 +1,3 @@
-# How to serialize and deserialize AdWords API and Ad Manager API objects
-
 This guide describes how you can serialize and deserialize your AdWords API and Ad Manager API
 objects using [Symfony
 Serializer](https://symfony.com/doc/current/components/serializer.html) into
