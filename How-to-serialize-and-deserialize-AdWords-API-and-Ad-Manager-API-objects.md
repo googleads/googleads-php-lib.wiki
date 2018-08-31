@@ -1,4 +1,6 @@
-This guide describes how you can serialize and deserialize your AdWords and DFP
+# How to serialize and deserialize AdWords API and Ad Manager API objects
+
+This guide describes how you can serialize and deserialize your AdWords API and Ad Manager API
 objects using [Symfony
 Serializer](https://symfony.com/doc/current/components/serializer.html) into
 portable formats like JSON and CSV.
@@ -18,14 +20,14 @@ in [composer.json](https://github.com/googleads/googleads-php-lib/blob/master/co
 
 ## Steps for serializing objects
 
-We will use an AdWords object as an example and serialize it into a
-JSON string. DFP objects can be serialized exactly the same way.
+We will use an AdWords API object as an example and serialize it into a
+JSON string. Ad Manager objects can be serialized exactly the same way.
 
 The steps to serialize an object into JSON are:
 
 1.  Import Symfony Serializer classes
 1.  Instantiate all the related classes
-1.  Serialize an AdWords object into JSON
+1.  Serialize an AdWords API object into JSON
 
 ### Import Symfony Serializer classes
 
@@ -57,7 +59,7 @@ passed to the constructor of `Serializer`: `$normalizers` and `$encoders`. You
 can also pass many normalizers and encoders at the same time as described in
 a later section of this guide.
 
-### Serialize an AdWords object into JSON
+### Serialize an AdWords API object into JSON
 
 Finally, use `$serializer` to serialize your object by calling `serialize()` and
 specify your desired format (`json` in this case), assuming that you have a
@@ -120,7 +122,7 @@ $campaign = $serializer->deserialize($csvData, Campaign::class, 'csv');
 ```
 
 We're assuming that `$csvData` contains a comma-separated-value string
-representation of an AdWords
+representation of an AdWords API
 [Campaign](https://developers.google.com/adwords/api/docs/reference/latest/CampaignService.Campaign)
 object and you have already imported `Campaign` of the API version you're using:
 
@@ -175,9 +177,9 @@ autoloading via `composer.json`.
 
 ## What's next?
 
-See [this
-page](https://symfony.com/doc/current/components/serializer.html) to learn more
-about how to customize Symfony Serializer to fit your specific requirements.
+See [this page](https://symfony.com/doc/current/components/serializer.html) to
+learn more about how to customize Symfony Serializer to fit your specific
+requirements.
 
 ## Notes
 
