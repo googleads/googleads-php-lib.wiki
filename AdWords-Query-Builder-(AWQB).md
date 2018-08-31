@@ -1,9 +1,9 @@
 #### AdWords Query Builder (AWQB)
 
-The AdWords Query Builder (AWQB) classes can help you generate the [AdWords Query Language](https://developers.google.com/adwords/api/docs/guides/awql) (AWQL) strings for pulling data from AdWords reporting and other services.
+The AdWords Query Builder (AWQB) classes can help you generate the [AdWords Query Language](https://developers.google.com/adwords/api/docs/guides/awql) (AWQL) strings for pulling data from AdWords API reporting and other services.
 
 
-#### Use case 1: Building queries for AdWords reporting services
+#### Use case 1: Building queries for AdWords API reporting services
 
 In order to generate AWQL for reporting services, you can construct a `ReportQueryBuilder` object to prepare a report query. Here is an example of a resulting AWQL query:
 
@@ -69,7 +69,7 @@ echo $query;
 ```
 
 
-Finally, you can convert the `ReportQuery` object to a string and pass the string to a `ReportDownloader` object for pulling data from AdWords reporting services:
+Finally, you can convert the `ReportQuery` object to a string and pass the string to a `ReportDownloader` object for pulling data from AdWords API reporting services:
 
 
 ```php
@@ -87,7 +87,7 @@ print $reportDownloadResult->getAsString();
 
 
 
-#### Use case 2: Building queries for other AdWords services
+#### Use case 2: Building queries for other AdWords API services
 
 In order to generate AWQL for other services that are not reporting services, you can construct a `ServiceQueryBuilder` object to prepare a service query for any service with a `query()` method. The list of services and their selectable fields can be found on the [Selector Fields](https://developers.google.com/adwords/api/docs/appendix/selectorfields) developer guide.
 
@@ -117,7 +117,7 @@ $query = (new ServiceQueryBuilder())
 ```
 
 
-The `select` function takes an array of fields. All fields must belong to the same service. Otherwise, the `ServiceQueryBuilder` will build a syntactically correct AWQL but the AdWords servers will reject it and return an exception. If the same field name is repeated multiple times, only the first occurrence is used.
+The `select` function takes an array of fields. All fields must belong to the same service. Otherwise, the `ServiceQueryBuilder` will build a syntactically correct AWQL but the AdWords API servers will reject it and return an exception. If the same field name is repeated multiple times, only the first occurrence is used.
 
 For building the WHERE clause, please see its own [section](#building-the-where-clause) below.
 
@@ -140,7 +140,7 @@ echo $query;
 ```
 
 
-Finally, you can convert the service query object to a string and pass the string to a service client object for pulling data from AdWords services. Typically, you would retrieve and iterate through the results in pages using a loop:
+Finally, you can convert the service query object to a string and pass the string to a service client object for pulling data from AdWords API services. Typically, you would retrieve and iterate through the results in pages using a loop:
 
 
 ```php
@@ -213,7 +213,7 @@ $queryBuilder
 
 
 
-#### Special notes on querying AdWords DataService
+#### Special notes on querying AdWords API DataService
 
 When querying against the `DataService`, the `ServiceQuery->hasNext` and `ServiceQuery->nextPage` functions require an instance of the `CriterionBidLandscapePage` or `AdGroupBidLandscapePage` class to compute the current page size. You can read more details about [paging through the DataService results](https://developers.google.com/adwords/api/docs/guides/bid-landscapes#paging_through_results) on our developer guide.
 
@@ -222,4 +222,4 @@ For a complete example, please check out the file `GetKeywordBidSimulations.php`
 
 #### Alternatives to the AWQB
 
-These AWQB classes are added as new utilities for improving developer experience with the AdWords API without breaking existing code. You can continue to use custom-built AWQL strings, or use the `Selector` class ([developer guide](https://developers.google.com/adwords/api/docs/guides/bid-landscapes)) to query the AdWords services.
+These AWQB classes are added as new utilities for improving developer experience with the AdWords API without breaking existing code. You can continue to use custom-built AWQL strings, or use the `Selector` class ([developer guide](https://developers.google.com/adwords/api/docs/guides/bid-landscapes)) to query the AdWords API services.
