@@ -4,12 +4,12 @@ This guide will walk you through how to setup OAuth2 for API access on behalf of
 
 Follow the steps for the product you're using to generate a **client ID and secret**, then come back to this page.
 
-* [AdWords](https://developers.google.com/adwords/api/docs/guides/authentication#webapp)
-* [DFP](https://developers.google.com/doubleclick-publishers/docs/authentication#webapp)
+* [AdWords API](https://developers.google.com/adwords/api/docs/guides/authentication#webapp)
+* [AdManager API](https://developers.google.com/doubleclick-publishers/docs/authentication#webapp)
 
 ### Step 2 - Setting up the client library
 
-The following is an example of web application code using a single PHP file that shows how to ask a user for their permission for your application to access their AdWords or DFP account on their behalf. This client library uses the [Google Auth library](https://github.com/google/google-auth-library-php) to handle OAuth2.
+The following is an example of web application code using a single PHP file that shows how to ask a user for their permission for your application to access their Google Ads or Ad Manager account on their behalf. This client library uses the [Google Auth library](https://github.com/google/google-auth-library-php) to handle OAuth2.
 
 1.  First, create an `OAuth2` instance. You will need to fill in the **redirectUri**, **clientId**, and **clientSecret** you created in Step 1 above, as well as the OAuth2 scope of the ads API you're using.
 
