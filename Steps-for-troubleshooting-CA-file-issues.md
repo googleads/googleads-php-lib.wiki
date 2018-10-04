@@ -37,7 +37,7 @@ To remedy, try these steps:
     *   For Windows, rename the downloaded file to `curl-ca-bundle.crt`.
 1.  If you have a valid CA file, but it doesn't work or seems to not be read by the
     library, try _**one** of these procedures_:
-    *   Explicitly set `openssl.cafile` or `curl.cainfo` in your `php.ini` to
+    *   Explicitly set `openssl.cafile` and/or `curl.cainfo` in your `php.ini` to
         the path of your CA file. For example,
         ```ini
         openssl.cafile="C:\xampp\apache\conf\ssl.crt\curl-ca-bundle.crt"
