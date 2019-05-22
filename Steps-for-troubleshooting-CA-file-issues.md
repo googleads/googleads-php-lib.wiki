@@ -10,9 +10,9 @@ CA file issues can also cause an error like this:
 ```
 Fatal error: Uncaught SoapFault exception: [WSDL] SOAP-ERROR: Parsing WSDL:
 Couldn't load from
-'https://adwords.google.com/api/adwords/cm/v201710/CampaignService?wsdl' :
+'https://adwords.google.com/api/adwords/cm/v201809/CampaignService?wsdl' :
 failed to load external entity
-"https://adwords.google.com/api/adwords/cm/v201710/CampaignService?wsdl
+"https://adwords.google.com/api/adwords/cm/v201809/CampaignService?wsdl
 ```
 
 To remedy, try these steps:
