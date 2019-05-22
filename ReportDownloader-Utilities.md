@@ -3,8 +3,8 @@ The client library includes `ReportDownloader` utilities for AdWords API and Ad 
 
 For examples of how to construct and issue report requests, see the following folders:
 
-* AdWords API: [examples/AdWords/v201802/Reporting](//github.com/googleads/googleads-php-lib/tree/master/examples/AdWords/v201802/Reporting)
-* Ad Manager API: [examples/AdManager/v201802/ReportService](//github.com/googleads/googleads-php-lib/tree/master/examples/AdManager/v201802/ReportService)
+* AdWords API: [examples/AdWords/v201809/Reporting](//github.com/googleads/googleads-php-lib/tree/master/examples/AdWords/v201809/Reporting)
+* Ad Manager API: [examples/AdManager/v201905/ReportService](//github.com/googleads/googleads-php-lib/tree/master/examples/AdManager/v201905/ReportService)
 
 # Key objects
 
