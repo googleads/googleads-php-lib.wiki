@@ -3,7 +3,7 @@
 If you use the [BatchJobService](//developers.google.com/adwords/api/docs/reference/latest/BatchJobService)
 in the AdWords API, you probably want to use an implementation of the
 `BatchJobs` utility, for example,
-[v201802 BatchJobs](//github.com/googleads/googleads-php-lib/blob/master/src/Google/AdsApi/AdWords/BatchJobs/v201802/BatchJobs.php)
+[v201809 BatchJobs](//github.com/googleads/googleads-php-lib/blob/master/src/Google/AdsApi/AdWords/BatchJobs/v201809/BatchJobs.php)
 in the client library. This utility handles the following interactions
 with Google Cloud Storage for you transparently:
 
