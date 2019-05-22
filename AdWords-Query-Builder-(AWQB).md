@@ -217,7 +217,7 @@ $queryBuilder
 
 When querying against the `DataService`, the `ServiceQuery->hasNext` and `ServiceQuery->nextPage` functions require an instance of the `CriterionBidLandscapePage` or `AdGroupBidLandscapePage` class to compute the current page size. You can read more details about [paging through the DataService results](https://developers.google.com/adwords/api/docs/guides/bid-landscapes#paging_through_results) on our developer guide.
 
-For a complete example, please check out the file `GetKeywordBidSimulations.php` under the [`examples/AdWords/v201802/Optimization`](https://github.com/googleads/googleads-php-lib/tree/master/examples/AdWords/v201802/Optimization) folder.
+For a complete example, please check out the file `GetKeywordBidSimulations.php` under the [`examples/AdWords/v201809/Optimization`](https://github.com/googleads/googleads-php-lib/tree/master/examples/AdWords/v201809/Optimization) folder.
 
 
 #### Alternatives to the AWQB
