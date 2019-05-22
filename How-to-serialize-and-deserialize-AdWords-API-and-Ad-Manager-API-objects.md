@@ -125,7 +125,7 @@ representation of an AdWords API
 object and you have already imported `Campaign` of the API version you're using:
 
 ```php
-use Google\AdsApi\AdWords\v201802\cm\Campaign;
+use Google\AdsApi\AdWords\v201809\cm\Campaign;
 ```
 
 ## (Optional) Skipping null or empty nested objects when serializing objects
